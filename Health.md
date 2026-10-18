@@ -1,3 +1,5 @@
+Syntax and arguments as of modversion: `1.5.0` or higher
+
 ## /health add
 
 ### Syntax
