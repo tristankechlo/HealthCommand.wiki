@@ -1,1 +1,3 @@
 Welcome to the HealthCommand wiki!
+
+Information about the `/health` command [here](/)
