@@ -22,7 +22,7 @@ Defaults to: `2`
 ### fireLivingHealEvent
 
 When using the command `/health add`, and the health of an entity increases,
-should the LivingHealEvent be fired?  
+should the `LivingHealEvent` be fired?  
 Might be useful for compatibility with other mods.  
 Defaults to: `true`
 
