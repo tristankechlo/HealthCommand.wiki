@@ -4,28 +4,30 @@ Syntax and arguments as of modversion: `1.5.0` or higher
 
 ### Syntax
 
-`/health add <targets> <amount> [<updateMaxHealth>]`
+`/health add <targets> <amount> [<expandMaxHealth>]`
 
 ### Description
 
-Adds the specified amount of health to the target(s).  
-If the `updateMaxHealth` argument is set to true, it will also update the maximum health of the target(s) to match the new health value.  
-Does not modify the maximum health, if the targeted health is below the current maximum health.
+Adds the specified amount of health to the target(s). If `expandMaxHealth` is `true`, an increase above the target's current maximum health also increases the maximum health to match.
+
+If the resulting health is below or equal to the current maximum, the maximum health is not modified. If the resulting health is at or below `0`, the target's health is set to `0`.
 
 ### Arguments
 
-targets:
-- required
-- type: Vanilla [Target selector](https://minecraft.wiki/w/Target_selectors)
+**targets**:
+- Required
+- Type: Vanilla [target selector](https://minecraft.wiki/w/Target_selectors)
 
-amount:
-- required
-- type: float
-- can be positive and negative
+**amount**:
+- Required
+- Type: float
+- May be positive or negative
 
-updateMaxHealth:
-- optional
-- type: boolean
+**expandMaxHealth**:
+- Optional
+- Type: boolean
+- Defaults to `false`
+- If `false` and the resulting health exceeds the current maximum, health is capped at the maximum
 
 ## /health set
 
@@ -35,23 +37,27 @@ updateMaxHealth:
 
 ### Description
 
-Sets the health of the target(s) to the specified amount.  
-If the `updateMaxHealth` argument is set to true, it will also update the maximum health of the target(s) to match the new health value. (This also means descreasing the maximum health, if you provide a new health lower than the current maximum health)  
-Does not modify the maximum health, if the targeted health is below the current maximum health.
+Sets the health of the target(s) to the specified amount.
+
+If `updateMaxHealth` is `true`, the target's maximum health is updated to match the new health, including decreasing the maximum health.
+
+If `updateMaxHealth` is `false`, health is capped at the target's current maximum health. The minimum value accepted for `health` is `0`.
 
 ### Arguments
 
-targets:
-- required
-- type: Vanilla [Target selector](https://minecraft.wiki/w/Target_selectors)
+**targets**:
+- Required
+- Type: Vanilla [target selector](https://minecraft.wiki/w/Target_selectors)
 
-health:
-- required
-- type: float
+**health**:
+- Required
+- Type: float
+- Minimum: `0`
 
-updateMaxHealth:
-- optional
-- type: boolean
+**updateMaxHealth**:
+- Optional
+- Type: boolean
+- Defaults to `false`
 
 ## /health get
 
@@ -61,14 +67,15 @@ updateMaxHealth:
 
 ### Description
 
-Returns the health of the target(s).  
-If only one target is selected, it will return the health of that target.
+Returns the current health of each selected living entity.
+
+Entities without the living-health attribute are ignored. For a selection containing exactly one target, the command result is that target's rounded health value.
 
 ### Arguments
 
-targets:
-- required
-- type: Vanilla [Target selector](https://minecraft.wiki/w/Target_selectors)
+**targets**:
+- Required
+- Type: Vanilla [target selector](https://minecraft.wiki/w/Target_selectors)
 
 ## /health reset
 
@@ -78,10 +85,10 @@ targets:
 
 ### Description
 
-Removes the health modifications of the target(s), that were added by this mod.
+Removes the maximum-health modifier added by this mod from the target(s). This restores the maximum health as determined by the entity's base value and other modifiers.
 
 ### Arguments
 
-targets:
-- required
-- type: Vanilla [Target selector](https://minecraft.wiki/w/Target_selectors)
+**targets**:
+- Required
+- Type: Vanilla [target selector](https://minecraft.wiki/w/Target_selectors)
